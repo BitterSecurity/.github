@@ -9,7 +9,7 @@
 
 **Bitter Security** builds AI agents for authorized security research. We use what red teams discover to improve defenses, then study how agents adapt when those defenses change.
 
-[Company](https://bittersecurity.com/) &nbsp;·&nbsp; [All repositories](https://github.com/orgs/BitterSecurity/repositories) &nbsp;·&nbsp; [Contact us](mailto:contact@bittersecurity.com)
+[Website](https://bittersecurity.com/) · [LinkedIn](https://www.linkedin.com/company/bittersecurity/) · [Repositories](https://github.com/orgs/BitterSecurity/repositories) · [Contact](mailto:contact@bittersecurity.com)
 
 ## Featured projects
 
