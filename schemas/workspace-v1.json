@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BitterSecurity workspace snapshot v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "attention"
+      ]
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 512
+          },
+          "checkout": {
+            "enum": [
+              "checkout",
+              "missing",
+              "not-directory",
+              "not-checkout"
+            ]
+          },
+          "tools": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 256,
+            "items": {
+              "type": "object",
+              "properties": {
+                "tool": {
+                  "type": "string",
+                  "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+                  "maxLength": 512
+                },
+                "minimum": {
+                  "type": "string",
+                  "pattern": "^[0-9.]*$"
+                },
+                "status": {
+                  "enum": [
+                    "pass",
+                    "missing",
+                    "old"
+                  ]
+                }
+              },
+              "required": [
+                "tool",
+                "minimum",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "tool_status": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "next_check": {
+            "type": "string",
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "project",
+          "checkout",
+          "tools",
+          "tool_status",
+          "next_check"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ci": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 512
+          },
+          "workflow": {
+            "type": "string",
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 512
+          },
+          "main_sha": {
+            "type": "string",
+            "pattern": "^([a-f0-9]{40}|-)$"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "missing",
+              "mismatch",
+              "pending",
+              "failed",
+              "unavailable"
+            ]
+          }
+        },
+        "required": [
+          "project",
+          "workflow",
+          "main_sha",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 512
+          },
+          "message": {
+            "type": "string",
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 512
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "attention"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "message",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "projects"
+  ],
+  "additionalProperties": false
+}

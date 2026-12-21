@@ -29,7 +29,7 @@ CHECKS = {
     'Cybertron': 'python3 -m unittest discover',
     'GaaS': 'python3 -m unittest discover -s tests',
     'docs': 'node --test scripts/check-parity.test.mjs && node scripts/check-parity.mjs',
-    'portage': 'cargo test --locked --test doctor --test omp --test roundtrip --test integrity',
+    'portage': 'cargo test --locked --test doctor --test omp --test roundtrip --test integrity --test history',
     'purpleailab.com': 'bun run typecheck && bun test',
     'quantum-agent': 'bash tools/check.sh --only sdk-contracts,sdk-reference',
     '.github': 'python3 .github/check_profile.py',
@@ -79,11 +79,13 @@ def check(projects, probe=None):
             'next': {name: CHECKS[name] for name in projects}}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('project', choices=[*PROJECTS, 'all'])
+def configure(parser):
+    parser.add_argument('project', nargs='?', default='all', choices=[*PROJECTS, 'all'])
     parser.add_argument('--json', action='store_true')
-    args = parser.parse_args()
+    parser.set_defaults(handler=run)
+
+
+def run(args):
     report = check(list(PROJECTS) if args.project == 'all' else [args.project])
     if args.json:
         print(json.dumps(report, indent=2))
@@ -98,4 +100,6 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    configure(parser)
+    sys.exit(run(parser.parse_args()))

@@ -6,8 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import doctor
-import workspace
+from workbench import doctor, workspace
 
 
 class WorkspaceTests(unittest.TestCase):

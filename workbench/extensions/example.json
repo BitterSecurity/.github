@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "name": "workspace-basics",
+  "description": "Require at least one project and a healthy .github checkout.",
+  "rules": [
+    {"type": "min_project_count", "minimum": 1},
+    {"type": "project_state", "project": ".github", "field": "checkout", "equals": "checkout"},
+    {"type": "project_state", "project": ".github", "field": "tool_status", "equals": "pass"}
+  ]
+}
