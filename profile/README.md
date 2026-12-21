@@ -39,6 +39,10 @@ From a checkout of [BitterSecurity/.github](https://github.com/BitterSecurity/.g
 
 Maintainers can run **Project readiness** from Actions to check the latest push workflow for each participating repository's current `main` commit. A missing, unfinished or unsuccessful run blocks the result. This is a snapshot, not a release approval.
 
+For sibling checkouts, `python3 .github/workspace.py ..` shows local tools, missing projects and the next check per repository. Add `--json` for automation or `--live-ci` to include GitHub results using `gh`.
+
+**Optional Tern views:** review the [plugin](https://github.com/BitterSecurity/.github/tree/main/tern) before running `tern plugin install ./tern` from this checkout. In a Tern shell, use `cat portage-doctor.json` or `cat cybertron-quality.json` on saved reports to filter and sort checks. The views accept schema 1 reports up to 64 KiB. The original output, command header and clipboard can still expose paths. Use sanitized reports only.
+
 ## How we learn
 
 <p>
