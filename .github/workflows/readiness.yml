@@ -1,0 +1,21 @@
+name: Project readiness
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Require passing push checks at current main revisions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/readiness.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

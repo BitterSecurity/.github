@@ -25,14 +25,23 @@ class Links(HTMLParser):
 
 
 profile = Path('profile')
-links = Links()
-markdown = MarkdownIt()
+markdown = MarkdownIt().enable('table')
+references = set()
+projects = {}
 for page in ('README.md', 'README.ko.md'):
+    links = Links()
     links.feed(markdown.render((profile / page).read_text(encoding='utf-8')))
-links.close()
+    links.close()
+    references.update(links.urls)
+    projects[page] = {url for url in links.urls
+                      if url.startswith('https://github.com/BitterSecurity/')
+                      and not url.startswith('https://github.com/BitterSecurity/docs/tree/')}
 
 errors = []
-for url in sorted(links.urls):
+for page, urls in projects.items():
+    for missing in sorted(set.union(*projects.values()) - urls):
+        errors.append(f'{page}: missing project reference: {missing}')
+for url in sorted(references):
     target = urlsplit(url)
     if target.scheme == 'mailto':
         if '@' not in target.path:
@@ -63,4 +72,4 @@ for url in sorted(links.urls):
 
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'Checked {len(links.urls)} unique references.')
+print(f'Checked {len(references)} unique references.')

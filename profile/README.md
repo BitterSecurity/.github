@@ -21,6 +21,24 @@
   <a href="https://github.com/BitterSecurity/quantum-agent"><picture><source media="(max-width: 760px)" srcset="./assets/quantum-agent-compact.webp"><img src="./assets/quantum-agent.webp" width="49%" alt="Quantum Agent — Agent runtime"></picture></a>
 </p>
 
+## Project availability
+
+| Project | What is available |
+| --- | --- |
+| [Decepticon](https://github.com/BitterSecurity/Decepticon/releases/latest) | Released terminal client and Docker Compose stack. The Rust preview and desktop shell are not part of the installer. |
+| [AutoBot](https://github.com/BitterSecurity/AutoBot) | Defensive prototypes, not a supported installed product. |
+| [Quantum Agent](https://github.com/BitterSecurity/quantum-agent) | Rust library and SDK. The harness is maintained in the same repository. |
+| [portage](https://github.com/BitterSecurity/portage#status) | Local session converter. Read, write, and verification status vary by format. |
+| [Vigilo](https://github.com/BitterSecurity/Vigilo/blob/main/LICENSE) | Source available under BSL 1.1. Check the license before production use. |
+| [GaaS](https://github.com/BitterSecurity/GaaS) | Experimental community-energy project. |
+| [Cybertron](https://github.com/BitterSecurity/Cybertron) and [BugClaw](https://github.com/BitterSecurity/BugClaw) | Planned products, with no announced release dates. |
+
+## Contributing
+
+From a checkout of [BitterSecurity/.github](https://github.com/BitterSecurity/.github), run `python3 .github/doctor.py all` (Python 3.11+) or replace `all` with a project name such as `portage`. Add `--json` for automation. The check lists tool requirements and a first local check for each project. It does not install dependencies, test build caches or verify signing support. Use a trusted toolchain and follow each project's setup instructions.
+
+Maintainers can run **Project readiness** from Actions to check the latest push workflow for each participating repository's current `main` commit. A missing, unfinished or unsuccessful run blocks the result. This is a snapshot, not a release approval.
+
 ## How we learn
 
 <p>

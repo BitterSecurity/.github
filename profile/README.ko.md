@@ -21,6 +21,24 @@
   <a href="https://github.com/BitterSecurity/quantum-agent"><picture><source media="(max-width: 760px)" srcset="./assets/quantum-agent-ko-compact.webp"><img src="./assets/quantum-agent-ko.webp" width="49%" alt="Quantum Agent — 에이전트 런타임"></picture></a>
 </p>
 
+## 프로젝트별 공개 현황
+
+| 프로젝트 | 현재 이용할 수 있는 범위 |
+| --- | --- |
+| [Decepticon](https://github.com/BitterSecurity/Decepticon/releases/latest) | 터미널 클라이언트와 Docker Compose 스택이 정식 배포되었습니다. Rust 프리뷰와 데스크톱 셸은 설치 프로그램에 포함되지 않습니다. |
+| [AutoBot](https://github.com/BitterSecurity/AutoBot) | 방어용 프로토타입입니다. 아직 정식 설치 제품으로 지원하지 않습니다. |
+| [Quantum Agent](https://github.com/BitterSecurity/quantum-agent) | Rust 라이브러리와 SDK입니다. 하네스도 같은 저장소에서 관리합니다. |
+| [portage](https://github.com/BitterSecurity/portage#status) | 로컬 세션 변환 도구입니다. 형식에 따라 읽기·쓰기 지원 범위와 검증 수준이 다릅니다. |
+| [Vigilo](https://github.com/BitterSecurity/Vigilo/blob/main/LICENSE) | BSL 1.1에 따라 소스를 공개합니다. 운영 환경에서 사용하기 전에 라이선스를 확인하세요. |
+| [GaaS](https://github.com/BitterSecurity/GaaS) | 지역 사회 에너지 시스템을 다루는 실험 프로젝트입니다. |
+| [Cybertron](https://github.com/BitterSecurity/Cybertron) 및 [BugClaw](https://github.com/BitterSecurity/BugClaw) | 기획 단계이며 출시 일정은 발표되지 않았습니다. |
+
+## 기여하기
+
+[BitterSecurity/.github](https://github.com/BitterSecurity/.github) 저장소를 내려받은 뒤 Python 3.11 이상에서 `python3 .github/doctor.py all`을 실행하세요. `all` 대신 `portage`와 같은 프로젝트 이름을 지정하거나 자동화를 위해 `--json`을 추가할 수 있습니다. 필요한 개발 도구와 첫 검사 명령을 안내합니다. 의존성을 설치하거나 빌드 캐시와 서명 지원 여부를 확인하지는 않습니다. 신뢰할 수 있는 도구를 사용하고 각 프로젝트의 설치 안내를 따라 주세요.
+
+관리자는 Actions에서 **Project readiness**를 실행해 참여 저장소별로 현재 `main` 커밋의 최신 푸시 워크플로 결과를 확인할 수 있습니다. 실행 기록이 없거나 아직 끝나지 않았거나 성공하지 못한 경우 검사를 통과하지 못합니다. 이 결과는 확인 시점의 상태일 뿐 출시 승인이 아닙니다.
+
 ## 연구 방식
 
 <p>
