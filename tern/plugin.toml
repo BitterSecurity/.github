@@ -1,0 +1,14 @@
+schema = 1
+id = "bitter-reports"
+name = "Bitter Engineering Reports"
+version = "0.1.0"
+description = "Native views of existing portage doctor and Cybertron quality JSON reports."
+host = "host.luau"
+
+[[lenses]]
+id = "doctor"
+match = ["cat *portage-doctor.json"]
+
+[[lenses]]
+id = "quality"
+match = ["cat *cybertron-quality.json"]

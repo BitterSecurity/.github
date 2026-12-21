@@ -56,7 +56,9 @@ def available(tool):
     return tuple(map(int, version.groups(b'0')))
 
 
-def check(projects):
+def check(projects, probe=None):
+    if probe is None:
+        probe = available
     required = {'git': TOOLS['git']}
     for project in projects:
         for name in PROJECTS[project]:
@@ -65,7 +67,7 @@ def check(projects):
         required.update(python=(3, 11), cargo=(1, 100), rustc=(1, 100))
     results = []
     for name, minimum in sorted(required.items()):
-        version = available(name)
+        version = probe(name)
         state = 'missing' if version is None else 'old' if version < minimum else 'pass'
         results.append({'tool': name, 'minimum': '.'.join(map(str, minimum)), 'status': state})
     if '.github' in projects:

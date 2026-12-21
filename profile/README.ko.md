@@ -39,6 +39,10 @@
 
 관리자는 Actions에서 **Project readiness**를 실행해 참여 저장소별로 현재 `main` 커밋의 최신 푸시 워크플로 결과를 확인할 수 있습니다. 실행 기록이 없거나 아직 끝나지 않았거나 성공하지 못한 경우 검사를 통과하지 못합니다. 이 결과는 확인 시점의 상태일 뿐 출시 승인이 아닙니다.
 
+여러 저장소를 같은 상위 디렉터리에 내려받았다면 `python3 .github/workspace.py ..`로 개발 도구, 누락된 프로젝트와 다음 검사 명령을 확인하세요. 자동화에는 `--json`을 사용하고, `gh`로 GitHub 검사 결과까지 조회하려면 `--live-ci`를 추가하세요.
+
+**선택 사항 — Tern 보기:** [플러그인](https://github.com/BitterSecurity/.github/tree/main/tern)을 검토한 뒤 이 저장소에서 `tern plugin install ./tern`을 실행하세요. Tern 셸에서 저장한 보고서를 `cat portage-doctor.json` 또는 `cat cybertron-quality.json`으로 열면 검사 결과를 필터링하고 정렬할 수 있습니다. 스키마 1의 64 KiB 이하 보고서를 지원합니다. 원본 출력, 명령 표시줄과 클립보드에는 경로가 노출될 수 있으니 민감한 내용을 제거한 보고서만 사용하세요.
+
 ## 연구 방식
 
 <p>

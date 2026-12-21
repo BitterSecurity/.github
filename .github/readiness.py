@@ -10,7 +10,7 @@ WORKFLOWS = {
     'Cybertron': ('assurance.yml',),
     'GaaS': ('simulation.yml',),
     'docs': ('docs-ci.yml',),
-    'portage': ('native.yml',),
+    'portage': ('native.yml', 'distribution.yml'),
     'purpleailab.com': ('ci.yml',),
     'quantum-agent': ('ci.yml', 'sdk.yml'),
 }
