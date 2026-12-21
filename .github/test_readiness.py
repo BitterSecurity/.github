@@ -1,8 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-import doctor
-import readiness
+from workbench import doctor, readiness
 
 
 class ReadinessTests(unittest.TestCase):

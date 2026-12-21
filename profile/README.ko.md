@@ -35,11 +35,11 @@
 
 ## 기여하기
 
-[BitterSecurity/.github](https://github.com/BitterSecurity/.github) 저장소를 내려받은 뒤 Python 3.11 이상에서 `python3 .github/doctor.py all`을 실행하세요. `all` 대신 `portage`와 같은 프로젝트 이름을 지정하거나 자동화를 위해 `--json`을 추가할 수 있습니다. 필요한 개발 도구와 첫 검사 명령을 안내합니다. 의존성을 설치하거나 빌드 캐시와 서명 지원 여부를 확인하지는 않습니다. 신뢰할 수 있는 도구를 사용하고 각 프로젝트의 설치 안내를 따라 주세요.
+[BitterSecurity/.github](https://github.com/BitterSecurity/.github) 저장소를 내려받은 뒤 Python 3.11 이상에서 `python3 -m workbench doctor all`을 실행하세요. `all` 대신 `portage`와 같은 프로젝트 이름을 지정하거나 자동화를 위해 `--json`을 추가할 수 있습니다. 필요한 개발 도구와 첫 검사 명령을 안내합니다. 의존성을 설치하거나 빌드 캐시와 서명 지원 여부를 확인하지는 않습니다. 신뢰할 수 있는 도구를 사용하고 각 프로젝트의 설치 안내를 따라 주세요.
 
 관리자는 Actions에서 **Project readiness**를 실행해 참여 저장소별로 현재 `main` 커밋의 최신 푸시 워크플로 결과를 확인할 수 있습니다. 실행 기록이 없거나 아직 끝나지 않았거나 성공하지 못한 경우 검사를 통과하지 못합니다. 이 결과는 확인 시점의 상태일 뿐 출시 승인이 아닙니다.
 
-여러 저장소를 같은 상위 디렉터리에 내려받았다면 `python3 .github/workspace.py ..`로 개발 도구, 누락된 프로젝트와 다음 검사 명령을 확인하세요. 자동화에는 `--json`을 사용하고, `gh`로 GitHub 검사 결과까지 조회하려면 `--live-ci`를 추가하세요.
+여러 저장소를 같은 상위 디렉터리에 내려받았다면 `python3 -m workbench workspace ..`로 개발 도구, 누락된 프로젝트와 다음 검사 명령을 확인하세요. 자동화에는 `--json`을 사용하고, `gh`로 GitHub 검사 결과까지 조회하려면 `--live-ci`를 추가하세요. 설치, 데스크톱, 터미널, 로컬 기록 및 확장 기능은 [Workbench 안내](https://github.com/BitterSecurity/.github#bittersecurity-workbench)를 참고하세요.
 
 **선택 사항 — Tern 보기:** [플러그인](https://github.com/BitterSecurity/.github/tree/main/tern)을 검토한 뒤 이 저장소에서 `tern plugin install ./tern`을 실행하세요. Tern 셸에서 저장한 보고서를 `cat portage-doctor.json` 또는 `cat cybertron-quality.json`으로 열면 검사 결과를 필터링하고 정렬할 수 있습니다. 스키마 1의 64 KiB 이하 보고서를 지원합니다. 원본 출력, 명령 표시줄과 클립보드에는 경로가 노출될 수 있으니 민감한 내용을 제거한 보고서만 사용하세요.
 

@@ -1,0 +1,50 @@
+name: Cross-project contracts
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out workbench
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out trusted docs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: BitterSecurity/docs
+          ref: a00af49589bc3458a6e4b90ff6eae1b5cf42ed50
+          path: projects/docs
+          persist-credentials: false
+      - name: Check out trusted portage
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: BitterSecurity/portage
+          ref: 7ede5f6a0a4bc0d8340d43b8b36452f41162056f
+          path: projects/portage
+          persist-credentials: false
+      - name: Check out trusted Cybertron
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: BitterSecurity/Cybertron
+          ref: a42c326d3c9ba531384e4320be554adde96cfe61
+          path: projects/Cybertron
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Install schema validator
+        run: python -m pip install 'jsonschema==4.25.1'
+      - name: Build portage
+        working-directory: projects/portage
+        run: cargo build --locked
+      - name: Exercise cross-project contracts
+        run: python -B tests/integration.py --workspace "$GITHUB_WORKSPACE/projects"

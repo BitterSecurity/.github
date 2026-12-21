@@ -5,8 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-import doctor
-import readiness
+from . import doctor, readiness
 
 
 def checkout_status(workspace, project):
@@ -61,6 +60,8 @@ def render(report):
         lines.append('\nLive CI snapshot (observed main push):')
         for item in report['ci']:
             lines.append(f"  {item['project']} / {item['workflow']}: {item['status']} ({item['main_sha']})")
+    for item in report.get('extensions', []):
+        lines.append(f"\n{item['name']} · {item['status']}: {item['message']}")
     return '\n'.join(lines)
 
 

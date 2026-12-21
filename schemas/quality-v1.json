@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cybertron engineering quality report, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "checks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"enum": ["pass", "fail", "incomplete"]},
+    "checks": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {"$ref": "#/$defs/release"},
+        {"$ref": "#/$defs/sdk"},
+        {"$ref": "#/$defs/docs"},
+        {"$ref": "#/$defs/install"},
+        {"$ref": "#/$defs/benchmark"}
+      ],
+      "items": false
+    }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "detail"],
+      "properties": {
+        "id": {"type": "string"},
+        "status": {"enum": ["pass", "fail", "warn", "missing", "untested"]},
+        "detail": {"type": "string", "minLength": 1}
+      }
+    },
+    "release": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"id": {"const": "release"}}}]},
+    "sdk": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"id": {"const": "sdk"}}}]},
+    "docs": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"id": {"const": "docs"}}}]},
+    "install": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"id": {"const": "install"}}}]},
+    "benchmark": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"id": {"const": "benchmark"}}}]}
+  }
+}
