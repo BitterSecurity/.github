@@ -9,7 +9,7 @@
 
 **Bitter Security**는 허가받은 환경에서 사이버 보안을 연구하는 AI 시스템을 만듭니다. 레드팀과 방어팀이 함께 환경이 달라져도 방어 체계가 효과적으로 작동하는지 연구합니다.
 
-[홈페이지](https://bittersecurity.com/) · [문서](https://github.com/BitterSecurity/docs/tree/main/ko) · [LinkedIn](https://www.linkedin.com/company/bittersecurity/) · [문의](mailto:contact@bittersecurity.com) · [English](https://github.com/BitterSecurity)
+[홈페이지](https://bittersecurity.com/) · [문서](https://docs.decepticon.red/ko/introduction/overview) · [LinkedIn](https://www.linkedin.com/company/bittersecurity/) · [문의](mailto:contact@bittersecurity.com) · [English](https://github.com/BitterSecurity)
 
 ## 주요 프로젝트
 
@@ -17,8 +17,8 @@
   <a href="https://github.com/BitterSecurity/Decepticon"><picture><source media="(max-width: 760px)" srcset="./assets/decepticon-ko-compact.webp"><img src="./assets/decepticon-ko.webp" width="49%" alt="Decepticon — 레드팀 에이전트"></picture></a>
   <a href="https://github.com/BitterSecurity/AutoBot"><picture><source media="(max-width: 760px)" srcset="./assets/autobot-ko-compact.webp"><img src="./assets/autobot-ko.webp" width="49%" alt="AutoBot — 블루팀 방어"></picture></a>
   <br>
-  <a href="https://github.com/BitterSecurity/Vigilo"><picture><source media="(max-width: 760px)" srcset="./assets/vigilo-ko-compact.webp"><img src="./assets/vigilo-ko.webp" width="49%" alt="Vigilo — 스마트 계약 연구"></picture></a>
   <a href="https://github.com/BitterSecurity/quantum-agent"><picture><source media="(max-width: 760px)" srcset="./assets/quantum-agent-ko-compact.webp"><img src="./assets/quantum-agent-ko.webp" width="49%" alt="Quantum Agent — 에이전트 런타임"></picture></a>
+  <a href="https://github.com/BitterSecurity/Vigilo"><picture><source media="(max-width: 760px)" srcset="./assets/vigilo-ko-compact.webp"><img src="./assets/vigilo-ko.webp" width="49%" alt="Vigilo — 현재 제품이 아닌 소스"></picture></a>
 </p>
 
 ## 프로젝트별 공개 현황
@@ -29,8 +29,8 @@
 | [AutoBot](https://github.com/BitterSecurity/AutoBot) | 방어용 프로토타입입니다. 아직 정식 설치 제품으로 지원하지 않습니다. |
 | [Quantum Agent](https://github.com/BitterSecurity/quantum-agent) | Rust 라이브러리와 SDK입니다. 하네스도 같은 저장소에서 관리합니다. |
 | [portage](https://github.com/BitterSecurity/portage#status) | 로컬 세션 변환 도구입니다. 형식에 따라 읽기·쓰기 지원 범위와 검증 수준이 다릅니다. |
-| [Vigilo](https://github.com/BitterSecurity/Vigilo/blob/main/LICENSE) | BSL 1.1에 따라 소스를 공개합니다. 운영 환경에서 사용하기 전에 라이선스를 확인하세요. |
-| [GaaS](https://github.com/BitterSecurity/GaaS) | 지역 사회 에너지 시스템을 다루는 실험 프로젝트입니다. |
+| [Vigilo](https://github.com/BitterSecurity/Vigilo/blob/main/LICENSE) | BSL 1.1 소스입니다. 마지막 푸시는 2026년 10월이며, 현재 제품이 아닙니다. |
+| [GaaS](https://github.com/BitterSecurity/GaaS) | Bitter Security 제품이 아닙니다. 회사 사이트에 없는 실험적 커뮤니티 에너지 프로젝트입니다. |
 | [Cybertron](https://github.com/BitterSecurity/Cybertron) 및 [BugClaw](https://github.com/BitterSecurity/BugClaw) | 기획 단계이며 출시 일정은 발표되지 않았습니다. |
 
 ## 기여하기
