@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible project issue
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: For security vulnerabilities, do not open a public issue. Follow the repository's security policy.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal example, with sensitive data removed.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and relevant logs
+      description: Remove secrets and private information.
