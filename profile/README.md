@@ -9,7 +9,7 @@
 
 **Bitter Security** builds AI systems for authorized cybersecurity research. We bring red teams and defenders together to study how security holds up when conditions change.
 
-[Website](https://bittersecurity.com/) · [Docs](https://github.com/BitterSecurity/docs/tree/main/en) · [LinkedIn](https://www.linkedin.com/company/bittersecurity/) · [Contact](mailto:contact@bittersecurity.com) · [한국어](./README.ko.md)
+[Website](https://bittersecurity.com/) · [Docs](https://docs.decepticon.red/) · [LinkedIn](https://www.linkedin.com/company/bittersecurity/) · [Contact](mailto:contact@bittersecurity.com) · [한국어](./README.ko.md)
 
 ## Featured projects
 
@@ -17,8 +17,8 @@
   <a href="https://github.com/BitterSecurity/Decepticon"><picture><source media="(max-width: 760px)" srcset="./assets/decepticon-compact.webp"><img src="./assets/decepticon.webp" width="49%" alt="Decepticon — Red team agents"></picture></a>
   <a href="https://github.com/BitterSecurity/AutoBot"><picture><source media="(max-width: 760px)" srcset="./assets/autobot-compact.webp"><img src="./assets/autobot.webp" width="49%" alt="AutoBot — Blue team defense"></picture></a>
   <br>
-  <a href="https://github.com/BitterSecurity/Vigilo"><picture><source media="(max-width: 760px)" srcset="./assets/vigilo-compact.webp"><img src="./assets/vigilo.webp" width="49%" alt="Vigilo — Smart contract research"></picture></a>
   <a href="https://github.com/BitterSecurity/quantum-agent"><picture><source media="(max-width: 760px)" srcset="./assets/quantum-agent-compact.webp"><img src="./assets/quantum-agent.webp" width="49%" alt="Quantum Agent — Agent runtime"></picture></a>
+  <a href="https://github.com/BitterSecurity/Vigilo"><picture><source media="(max-width: 760px)" srcset="./assets/vigilo-compact.webp"><img src="./assets/vigilo.webp" width="49%" alt="Vigilo — source only, not a current product"></picture></a>
 </p>
 
 ## Project availability
@@ -29,8 +29,8 @@
 | [AutoBot](https://github.com/BitterSecurity/AutoBot) | Defensive prototypes, not a supported installed product. |
 | [Quantum Agent](https://github.com/BitterSecurity/quantum-agent) | Rust library and SDK. The harness is maintained in the same repository. |
 | [portage](https://github.com/BitterSecurity/portage#status) | Local session converter. Read, write, and verification status vary by format. |
-| [Vigilo](https://github.com/BitterSecurity/Vigilo/blob/main/LICENSE) | Source available under BSL 1.1. Check the license before production use. |
-| [GaaS](https://github.com/BitterSecurity/GaaS) | Experimental community-energy project. |
+| [Vigilo](https://github.com/BitterSecurity/Vigilo/blob/main/LICENSE) | Source under BSL 1.1. Last push October 2026. Not a current product. |
+| [GaaS](https://github.com/BitterSecurity/GaaS) | Not a Bitter Security product. Experimental community-energy project; not part of the company site. |
 | [Cybertron](https://github.com/BitterSecurity/Cybertron) and [BugClaw](https://github.com/BitterSecurity/BugClaw) | Planned products, with no announced release dates. |
 
 ## Contributing
