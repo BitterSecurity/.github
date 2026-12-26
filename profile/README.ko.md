@@ -18,7 +18,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/BitterSecurity/Decepticon/stargazers"><img src="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=flat-square&amp;label=stars&amp;labelColor=111113&amp;color=b82c3d" alt="GitHub stars"></a>
+  <a href="https://github.com/BitterSecurity/Decepticon"><img src="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=flat-square&amp;label=stars&amp;labelColor=111113&amp;color=b82c3d" alt="GitHub stars"></a>
   <a href="https://github.com/BitterSecurity/Decepticon/releases/latest"><img src="https://img.shields.io/github/v/release/BitterSecurity/Decepticon?style=flat-square&amp;label=release&amp;labelColor=111113&amp;color=b82c3d" alt="Latest release"></a>
 </p>
 
