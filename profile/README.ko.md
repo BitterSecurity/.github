@@ -71,11 +71,13 @@ Docker와 Compose v2가 필요합니다. 위 명령은 macOS, Linux, WSL2용이�
 ## 리더십
 
 <p align="center">
-  <a href="https://github.com/PurpleCHOIms"><picture><source media="(max-width: 760px)" srcset="./assets/minseok-ko-compact.webp"><img src="./assets/minseok-ko.webp" width="49%" alt="Minseok Choi 대표 — GitHub @PurpleCHOIms"></picture></a>
-  <a href="https://github.com/NetVar1337"><picture><source media="(max-width: 760px)" srcset="./assets/markus-ko-compact.webp"><img src="./assets/markus-ko.webp" width="49%" alt="Markus Halvorsen 공동 대표 — GitHub @NetVar1337"></picture></a>
+  <a href="https://github.com/PurpleCHOIms"><picture><source media="(max-width: 760px)" srcset="./assets/minseok-ko-compact.webp"><img src="./assets/minseok-ko.webp" width="49%" alt="Minseok Choi 공동 창업자, 크리에이터 — GitHub @PurpleCHOIms"></picture></a>
+  <a href="https://github.com/NetVar1337"><picture><source media="(max-width: 760px)" srcset="./assets/markus-ko-compact.webp"><img src="./assets/markus-ko.webp" width="49%" alt="Markus Halvorsen 공동 창업자, 보안 연구원 — GitHub @NetVar1337"></picture></a>
+  <br>
+  <a href="https://github.com/PurpleKIMLauren"><picture><source media="(max-width: 760px)" srcset="./assets/lauren-ko-compact.webp"><img src="./assets/lauren-ko.webp" width="49%" alt="Lauren Kim 공동 창업자, 전략가 — GitHub @PurpleKIMLauren"></picture></a>
 </p>
 
-<p align="center">LinkedIn: <a href="https://www.linkedin.com/in/minseokchoi917/">Minseok Choi</a> · <a href="https://www.linkedin.com/in/markus-halvorsen/">Markus Halvorsen</a></p>
+<p align="center">LinkedIn: <a href="https://www.linkedin.com/in/minseokchoi917/">Minseok Choi</a> · <a href="https://www.linkedin.com/in/markus-halvorsen/">Markus Halvorsen</a> · <a href="https://www.linkedin.com/in/laurenminkim/">Lauren Kim</a></p>
 
 ## 기여하기
 

@@ -71,11 +71,13 @@ When defenders make a change, we compare the results with the original findings.
 ## Leadership
 
 <p align="center">
-  <a href="https://github.com/PurpleCHOIms"><picture><source media="(max-width: 760px)" srcset="./assets/minseok-compact.webp"><img src="./assets/minseok.webp" width="49%" alt="Minseok Choi, Owner — @PurpleCHOIms on GitHub"></picture></a>
-  <a href="https://github.com/NetVar1337"><picture><source media="(max-width: 760px)" srcset="./assets/markus-compact.webp"><img src="./assets/markus.webp" width="49%" alt="Markus Halvorsen, Co-Owner — @NetVar1337 on GitHub"></picture></a>
+  <a href="https://github.com/PurpleCHOIms"><picture><source media="(max-width: 760px)" srcset="./assets/minseok-compact.webp"><img src="./assets/minseok.webp" width="49%" alt="Minseok Choi, Co-founder, the Creator — @PurpleCHOIms on GitHub"></picture></a>
+  <a href="https://github.com/NetVar1337"><picture><source media="(max-width: 760px)" srcset="./assets/markus-compact.webp"><img src="./assets/markus.webp" width="49%" alt="Markus Halvorsen, Co-founder, Security Researcher — @NetVar1337 on GitHub"></picture></a>
+  <br>
+  <a href="https://github.com/PurpleKIMLauren"><picture><source media="(max-width: 760px)" srcset="./assets/lauren-compact.webp"><img src="./assets/lauren.webp" width="49%" alt="Lauren Kim, Co-founder, the Strategist — @PurpleKIMLauren on GitHub"></picture></a>
 </p>
 
-<p align="center">LinkedIn: <a href="https://www.linkedin.com/in/minseokchoi917/">Minseok Choi</a> · <a href="https://www.linkedin.com/in/markus-halvorsen/">Markus Halvorsen</a></p>
+<p align="center">LinkedIn: <a href="https://www.linkedin.com/in/minseokchoi917/">Minseok Choi</a> · <a href="https://www.linkedin.com/in/markus-halvorsen/">Markus Halvorsen</a> · <a href="https://www.linkedin.com/in/laurenminkim/">Lauren Kim</a></p>
 
 ## Contributing
 
