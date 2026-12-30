@@ -1,6 +1,6 @@
 <!doctype html><meta charset=utf-8><title>Bitter Security profile art</title>
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Noto+Sans+KR:wght@400;500&display=block">
-<body style="background:#888"><script src="decepticon.js"></script><script>
+<body style="background:#888"><script src="kit.js"></script><script src="decepticon.js"></script><script src="projects.js"></script><script>
 // Edit these, then reload the page opened by render.py.
 // The slices with live numbers are laid out in live.py.
 // number, English, Korean
@@ -65,7 +65,7 @@ function tubes(x,curves,cx,cy,S,lw){const q=[];
   for(const {f,R,NU,NV,red} of curves){const P=[];
     for(let i=0;i<=NU;i++){const t=i/NU*2*Math.PI,p=f(t),T=norm(add(f(t+.001),f(t-.001),-1));
       let N=norm(cross(T,Math.abs(T[2])>.9?[0,1,0]:[0,0,1])),B=cross(T,N);
-      P.push(Array.from({length:NV+1},(_,k)=>{const a=k/NV*2*Math.PI,n=add(N.map(v=>v*Math.cos(a)),B,Math.sin(a));return {p:add(p,n,R),n}}))}
+      P.push(Array.from({length:NV+1},(_,k)=>{const a=k/NV*2*Math.PI,n=add(N.map(v=>v*Math.cos(a)),B,Math.sin(a));return {p:add(p,n,typeof R=='function'?R(t):R),n}}))}
     for(let i=0;i<NU;i++)for(let k=0;k<NV;k++){const a=P[i][k],b=P[i+1][k],c=P[i+1][k+1],d=P[i][k+1];const nz=(a.n[2]+c.n[2])/2;if(nz<-.12)continue;
       q.push({v:[a,b,c,d],z:(a.p[2]+b.p[2]+c.p[2]+d.p[2])/4,nz,i,k,r:red(i/NU)})}}
   q.sort((a,b)=>a.z-b.z);
@@ -213,11 +213,14 @@ async function run(){document.querySelectorAll('canvas').forEach(c=>c.remove());
   await Promise.all(['500 40px Geist','400 40px Geist','400 40px "Geist Mono"','italic 400 40px "Instrument Serif"'].map(f=>document.fonts.load(f)));
   const hangul=[...new Set(JSON.stringify([LABEL,COPY,LEADERS]).match(/[가-힣]/g))].join('');
   await Promise.all(['400','500'].map(w=>document.fonts.load(w+' 40px "Noto Sans KR"',hangul)));
-  const r=[];for(const K of [0,1])for(const C of [0,1])r.push(...await poster(K,C));
   await Promise.all(['500 40px Geist','400 40px Geist','400 40px "Geist Mono"','italic 400 40px "Instrument Serif"'].map(f=>document.fonts.load(f,JSON.stringify(README))));
   await Promise.all(['400','500'].map(w=>document.fonts.load(w+' 40px "Noto Sans KR"',JSON.stringify(README).match(/[가-힣]/g).join(''))));
-  for(const L of [0,1,2])for(const C of [0,1])r.push(...await readme(L,C));
-  for(const a of [['decepticon','Decepticon','Red team agents'],['autobot','AutoBot','Blue team defense'],['quantum-agent','Quantum Agent','Agent runtime in Rust'],['portage','portage','Agent session transfer'],['vigilo','Vigilo','Smart contract research']])r.push(await social(...a));
+  // open /?only=vigilo to draw one page
+  const only=new URLSearchParams(location.search).get('only'),want=n=>!only||only==n,r=[];
+  if(want('page'))for(const K of [0,1])for(const C of [0,1])r.push(...await poster(K,C));
+  if(want('decepticon'))for(const L of [0,1,2])for(const C of [0,1])r.push(...await readme(L,C));
+  for(const n in PROJECTS)if(want(n))for(const C of [0,1])r.push(...await project(n,C));
+  if(want('social'))for(const a of [['decepticon','Decepticon','Red team agents'],['autobot','AutoBot','Blue team defense'],['quantum-agent','Quantum Agent','Agent runtime in Rust'],['portage','portage','Agent session transfer'],['vigilo','Vigilo','Smart contract research']])r.push(await social(...a));
   return r}
 run().then(r=>{document.title='Done: '+r.length+' files';console.log(r.join('\n'))},e=>{document.title='Failed: '+e.message;console.error(e)});
 </script>
