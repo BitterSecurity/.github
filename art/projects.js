@@ -61,13 +61,13 @@ const PROJECTS={
     k.legal('Sessions can contain secrets. Handle converted files and backups with care.','MIT or Apache-2.0','legal')},
   vigilo:async(s,k,C)=>{
     opening(s,k,C,LABEL.vigilo,['Vigilo'],'I watch, I *guard*','An auditing agent for Web3 smart contracts.',(x,cx,cy,z)=>planes(x,cx,cy,308*z,{cells:20,lw:1.8,gap:.33}));
-    k.nav(['Install','Finding','npm','Benchmark',DISCORD],['nav-install','nav-finding','nav-npm','nav-benchmark','nav-discord']);
+    k.nav(['Install','Finding','Usage','Benchmark',DISCORD],['nav-install','nav-finding','nav-usage','nav-benchmark','nav-discord']);
     k.statement('Find the vulnerability before the attacker does.','A legion for your contracts.','Vigilo runs inside OpenCode or Claude Code. It sends specialist agents over a codebase in parallel and backs its findings with proofs of concept.',null,'about');
     k.table('The *legion*','Organized like the command structure of the Roman army.',[['Vigilo','Runs the audit from start to finish'],['Quaestor','Interviews you and plans the scope'],['Explorator','Maps the code, its structure and flows'],['Speculator','Reads the docs for design and invariants'],['Centuriones','Eight specialists, chosen by protocol type']],null,'legion');
     k.steps('One *audit*','Start it with /audit in your project.',['Scope','Recon','Deep analysis','Proof of concept','Report'],'audit');
     await k.picture('From a live *contest*','A High severity rounding bug, reported on Cantina and closed as a duplicate of a confirmed finding.','Read the report','source/vigilo-finding.webp',{zoom:.86,shift:34,tall:[620,470],invert:true},['CANTINA FINDING #690, JANUARY 2026','Cantina finding #690, January 2026'],'finding');
     k.words('What it looks *for*','In Solidity, Vyper, Cairo and Rust.',['Reentrancy','Oracles','Access control','Flash loans','Logic','DeFi','Tokens','Cross-chain'],'classes');
-    k.terminals('Install','OpenCode is the recommended platform.',[['OpenCode',[['$','bunx vigilo install'],['$','opencode'],['>','/audit']]],['Claude Code',[['>','/plugin marketplace add BitterSecurity/Vigilo'],['>','/plugin install vigilo@Vigilo']],[['>','/plugin marketplace add \\'],['','  BitterSecurity/Vigilo'],['>','/plugin install vigilo@Vigilo']]]],'start');
+    k.terminals('Run from *source*','Source only for now. It is not a supported product.',[['Claude Code',[['$','git clone https://github.com/BitterSecurity/Vigilo'],['$','claude --plugin-dir Vigilo/packages/claude'],['>','/audit']],[['$','git clone \\'],['','  https://github.com/BitterSecurity/Vigilo'],['$','claude \\'],['','  --plugin-dir Vigilo/packages/claude'],['>','/audit']]],['OpenCode 1.x',[['$','cd Vigilo/packages/opencode'],['$','bun install'],['$','bun run build']]]],'start');
     k.foot([['Contribute','Set up the plugin from source'],['Report a bug','Open an issue on GitHub'],['Commercial license','Needed for production use']],['contribute','report','license']);
     k.legal('Free for non-production use. Becomes Apache-2.0 on 21 January 2029.','BSL 1.1','legal')},
 };
