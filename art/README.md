@@ -1,11 +1,17 @@
 # Profile artwork
 
-The organization page is one drawing. `index.html` draws it in English and Korean, each for desktop and phone, and exports it to `profile/assets` as adjoining slices named `page-*.webp`, so every area can have its own link. It also draws Decepticon's README banner and the link previews in `social/`. It needs current Chrome or Edge and network access for Google Fonts.
+The organization page is one drawing. `index.html` draws it in English and Korean, each for desktop and phone, and exports it to `profile/assets` as adjoining slices named `page-*.webp`, so every area can have its own link. `decepticon.js` does the same for Decepticon's README, in English, Korean and Turkish, and writes to `assets/readme` in a Decepticon checkout beside this one. The page also draws the link previews in `social/`. It needs current Chrome or Edge and network access for Google Fonts.
 
-1. Edit the text at the top of the script in `index.html`: `SCORE`, `STARS`, `LABEL`, `COPY`, `NAMES` or `LEADERS`.
+1. Edit the text at the top of the script in `index.html`: `LABEL`, `COPY`, `NAMES` or `LEADERS`. Decepticon's text is in `decepticon.js`.
 2. Run `python3 art/render.py` and open the address it prints. The page renders every file and the tab title changes to **Done**.
 3. Review the images, then update the matching links, `alt` attributes and text version in `profile/README.md` and `profile/README.ko.md`.
 
-In both READMEs the slices must touch: no spaces or line breaks between the tags, `align="top"` on every image, and equal widths within a row.
+## Live numbers
+
+Star counts and benchmark figures are not painted. Decepticon's `README stats` workflow draws those slices as SVG and publishes them to its `readme-stats` branch, for both pages. `live.py` lays them out: after changing their text or the height of anything above them, run `render.py` first, then `python3 art/live.py FONTS`, and commit the resulting `assets/readme/stats.json` in Decepticon.
+
+## README markup
+
+In every README the slices must touch: no spaces or line breaks between the tags, `align="top"` on every image, and equal widths within a row.
 
 The opening, research, AutoBot, Quantum Agent and Vigilo drawings and the founders' photos come from `source/`.

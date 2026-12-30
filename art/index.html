@@ -1,8 +1,8 @@
 <!doctype html><meta charset=utf-8><title>Bitter Security profile art</title>
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Noto+Sans+KR:wght@400;500&display=block">
-<body style="background:#888"><script>
+<body style="background:#888"><script src="decepticon.js"></script><script>
 // Edit these, then reload the page opened by render.py.
-const SCORE = ['102', '104'], STARS = '31k+';
+// The slices with live numbers are laid out in live.py.
 // number, English, Korean
 const LABEL = {
   decepticon: ['01', 'RELEASED', '정식 배포'],
@@ -18,10 +18,6 @@ const COPY = {
   nav: [['Website', 'Docs', 'Discord', 'LinkedIn', '한국어'], ['홈페이지', '문서', 'Discord', 'LinkedIn', 'English']],
   decepticon: ['Red team agents', '레드팀 에이전트'],
   about: ['Coordinates specialist agents, tools and evidence inside the scope you approve.', '사용자가 승인한 범위 안에서 전문 에이전트, 도구와 증거를 함께 관리합니다.'],
-  score: ['XBOW challenges solved', 'XBOW 챌린지 해결'],
-  method: ['Black-box, vulnerability tags given as hints', '블랙박스, 취약점 태그를 힌트로 제공'],
-  stars: ['GitHub stars', 'GitHub 스타'],
-  open: ['Open source, developed in public', '오픈 소스로 공개 개발'],
   install: ['Install', '설치'],
   needs: ['macOS, Linux and WSL2, with Docker Compose v2. Windows has its own steps.', 'macOS, Linux, WSL2에서 Docker Compose v2로 실행합니다. Windows 설치 방법은 별도로 안내합니다.'],
   scope: ['Test only systems you are authorized to test.', '허가받은 시스템에서만 테스트하세요.'],
@@ -64,24 +60,25 @@ function border(x,w,h,r){x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.b
 function arrow(x,l,t,s,lw){x.strokeStyle=BONE;x.lineWidth=lw;x.lineCap='butt';x.beginPath();x.moveTo(l,t+s);x.lineTo(l+s,t);x.moveTo(l+s*.12,t);x.lineTo(l+s,t);x.lineTo(l+s,t+s*.88);x.stroke()}
 const add=(a,b,k=1)=>a.map((v,i)=>v+b[i]*k), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
 function rot([x,y,z],ax,ay,az){let c=Math.cos(ax),s=Math.sin(ax);[y,z]=[y*c-z*s,y*s+z*c];c=Math.cos(ay);s=Math.sin(ay);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(az);s=Math.sin(az);[x,y]=[x*c-y*s,x*s+y*c];return [x,y,z]}
-// trefoil tube, painter-sorted wireframe, same object as the original Decepticon card
-function knot(x,cx,cy,S,lw){
-  const f=t=>rot([Math.sin(t)+2*Math.sin(2*t),Math.cos(t)-2*Math.cos(2*t),-Math.sin(3*t)*1.1],.35,-.3,.25);
-  const NU=216,NV=28,R=.6,P=[];
-  for(let i=0;i<=NU;i++){const t=i/NU*2*Math.PI,p=f(t),T=norm(add(f(t+.001),f(t-.001),-1));
-    let N=norm(cross(T,Math.abs(T[2])>.9?[0,1,0]:[0,0,1])),B=cross(T,N);
-    P.push(Array.from({length:NV+1},(_,k)=>{const a=k/NV*2*Math.PI,n=add(N.map(v=>v*Math.cos(a)),B,Math.sin(a));return {p:add(p,n,R),n}}))}
-  const q=[];for(let i=0;i<NU;i++)for(let k=0;k<NV;k++){const a=P[i][k],b=P[i+1][k],c=P[i+1][k+1],d=P[i][k+1];const nz=(a.n[2]+c.n[2])/2;if(nz<-.12)continue;
-    q.push({v:[a,b,c,d],z:(a.p[2]+b.p[2]+c.p[2]+d.p[2])/4,nz,i,k})}
+// painter-sorted wireframe tubes around closed curves; red(u) marks the coloured stretches
+function tubes(x,curves,cx,cy,S,lw){const q=[];
+  for(const {f,R,NU,NV,red} of curves){const P=[];
+    for(let i=0;i<=NU;i++){const t=i/NU*2*Math.PI,p=f(t),T=norm(add(f(t+.001),f(t-.001),-1));
+      let N=norm(cross(T,Math.abs(T[2])>.9?[0,1,0]:[0,0,1])),B=cross(T,N);
+      P.push(Array.from({length:NV+1},(_,k)=>{const a=k/NV*2*Math.PI,n=add(N.map(v=>v*Math.cos(a)),B,Math.sin(a));return {p:add(p,n,R),n}}))}
+    for(let i=0;i<NU;i++)for(let k=0;k<NV;k++){const a=P[i][k],b=P[i+1][k],c=P[i+1][k+1],d=P[i][k+1];const nz=(a.n[2]+c.n[2])/2;if(nz<-.12)continue;
+      q.push({v:[a,b,c,d],z:(a.p[2]+b.p[2]+c.p[2]+d.p[2])/4,nz,i,k,r:red(i/NU)})}}
   q.sort((a,b)=>a.z-b.z);
-  const red=i=>{const u=i/NU;return (u>.05&&u<.15)||(u>.40&&u<.475)||(u>.72&&u<.785)};
   const X=p=>[cx+p[0]*S,cy-p[1]*S];
-  for(const o of q){const pts=o.v.map(e=>X(e.p)),r=red(o.i),d=Math.max(0,Math.min(1,(o.z+2.2)/4)),l=Math.max(0,o.nz);
+  for(const o of q){const pts=o.v.map(e=>X(e.p)),r=o.r,d=Math.max(0,Math.min(1,(o.z+2.2)/4)),l=Math.max(0,o.nz);
     const lum=.35+.65*l;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();
     x.fillStyle=r?`rgb(${70+70*lum*d|0},${14+8*d|0},${18+8*d|0})`:`rgb(${12+18*lum*d|0},${13+18*lum*d|0},${14+18*lum*d|0})`;x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=.8;x.stroke();
     if(r||o.i%2==0){x.beginPath();x.moveTo(...pts[0]);x.lineTo(...pts[3]);x.strokeStyle=r?`rgba(255,82,80,${.35+.6*d})`:`rgba(247,246,240,${.16+.72*d*(.35+.65*(1-l*.5))})`;x.lineWidth=lw;x.stroke()}
     if(o.k%7==0){x.beginPath();x.moveTo(...pts[0]);x.lineTo(...pts[1]);x.strokeStyle=r?`rgba(255,82,80,${.4*d})`:`rgba(247,246,240,${.08+.22*d})`;x.lineWidth=lw*.7;x.stroke()}}
 }
+// trefoil, same object as the original Decepticon card
+function knot(x,cx,cy,S,lw){tubes(x,[{f:t=>rot([Math.sin(t)+2*Math.sin(2*t),Math.cos(t)-2*Math.cos(2*t),-Math.sin(3*t)*1.1],.35,-.3,.25),R:.6,NU:216,NV:28,
+  red:u=>(u>.05&&u<.15)||(u>.40&&u<.475)||(u>.72&&u<.785)}],cx,cy,S,lw)}
 // portage: two vessels joined through a narrow red crossing (ruled hyperboloid)
 function carry(x,cx,cy,S,lw){
   const N=72,tw=2.25,L=1.5,A=[.0,.62,-.42],P=(a,s)=>{const p0=[-L,Math.cos(a),Math.sin(a)],p1=[L,Math.cos(a+tw),Math.sin(a+tw)];return rot(p0.map((v,i)=>v+(p1[i]-v)*s),...A)};
@@ -92,18 +89,6 @@ function carry(x,cx,cy,S,lw){
   for(const s of seg){const d=Math.max(0,Math.min(1,(s.z+1.4)/2.8));x.beginPath();x.moveTo(...X(s.p));x.lineTo(...X(s.q));x.strokeStyle=s.red?`rgba(255,72,70,${.3+.65*d})`:`rgba(247,246,240,${(s.rim?.45:.1)+.5*d})`;x.lineWidth=s.w;x.stroke()}
 }
 const save=async(c,n)=>{const b=await new Promise(r=>c.toBlob(r,n.endsWith('.jpg')?'image/jpeg':'image/webp',.92));const a=await fetch('/'+n,{method:'POST',body:b});if(!a.ok)throw new Error(n+': '+a.status);c.style.width='700px';document.body.append(c);return n+' '+b.size};
-// Decepticon's own README banner
-async function banner(C){const [w,h]=C?[1360,1280]:[2400,900],[c,x]=C?base(w,h,36,680,430,900,-400):base(w,h,36,1800,450,1250,1050);
-  C?knot(x,690,420,100,2.4):knot(x,1770,438,118,2.8);
-  const m=C?72:120;
-  text(x,'Decepticon',m-6,C?930:384,C?190:212,{ls:-.05});
-  text(x,'Red team agents',m,C?1034:500,C?66:68,{w:400,col:SUB,ls:-.01});
-  const y=C?1210:756;x.strokeStyle='rgba(241,240,234,.16)';x.lineWidth=2;x.beginPath();x.moveTo(m,y-(C?112:140));x.lineTo(C?w-m:1120,y-(C?112:140));x.stroke();
-  const s=text(x,SCORE[0],m,y,C?84:96,{ls:-.04}),s2=text(x,' / '+SCORE[1],m+s,y,C?84:96,{w:400,col:MUTE,ls:-.04}),q=m+s+s2+(C?36:44);
-  text(x,COPY.score[0],q,y-(C?42:44),C?48:42,{w:400});
-  text(x,COPY.method[0],q,y+(C?16:10),C?42:36,{w:400,col:MUTE});
-  border(x,w,h,36);return save(c,`readme-banner${C?'-compact':''}.webp`)}
-
 // drop the card background of an original drawing so only the object is left, to be added with 'screen'
 async function cutout(name,n=44){const i=await img(`source/${name}-compact.webp`),[m,y]=canvas(605,550);y.drawImage(i,150,60,550,500,0,0,605,550);
   floor(y,605,550,n);  feather(y,605,550,.05,.05);return m}
@@ -125,20 +110,32 @@ async function portrait(id,w,h){const {crop:[l,t,s],gain}=LEADERS[id],i=await im
   return p}
 // draw words from left to right and break at width; runs are [string, style] pairs. Returns the last baseline.
 function para(x,runs,px,py,width,size,lh){let cx=0,y=py;
-  for(const [s,o] of runs)for(const word of s.split(' ')){x.font=`${o.w||400} ${size}px ${SANS}`;x.letterSpacing=-.01*size+'px';const m=x.measureText(word).width,sp=x.measureText(' ').width;x.letterSpacing='0px';
+  for(const [s,o] of runs)for(const word of s.split(' ')){x.font=`${o.w||400} ${size}px ${SANS}`;x.letterSpacing=(o.ls??-.01)*size+'px';const m=x.measureText(word).width,sp=x.measureText(' ').width;x.letterSpacing='0px';
     if(cx&&cx+m>width){cx=0;y+=lh}text(x,word,px+cx,y,size,{w:400,ls:-.01,...o});cx+=m+sp}
   return y}
 function heading(x,s,px,py,size){for(const [i,t] of s.split('*').entries())if(t)px+=i%2?text(x,t,px,py,size*1.14,{w:400,fam:SERIF,it:'italic ',ls:-.02}):text(x,t,px,py,size,{ls:-.045})}
 
-// The organization page: one drawing, exported as adjoining slices so each area can carry its own link.
-// Slices in a row share the width equally; README.md stacks them without gaps.
-async function poster(K,C){const L=K?1:0,W=C?900:1800,M=C?46:96,[c,x]=canvas(W,C?8000:7000),slices=[],t=k=>COPY[k][L],lines=[];
-  let y=0;const row=(h,...names)=>{names.forEach((n,i)=>slices.push([n,W/names.length*i,y,W/names.length,h]));y+=h};
-  const rule=(at,l=0,r=W)=>{x.fillStyle='rgba(247,246,240,.13)';x.fillRect(l,at-1,r-l,2)},post=(at,top,h)=>{x.fillStyle='rgba(247,246,240,.13)';x.fillRect(at-1,top,2,h)};
-  const glow=(gx,gy,r,a=1)=>{const g=x.createRadialGradient(gx,gy,0,gx,gy,r);g.addColorStop(0,`rgba(30,33,35,${a})`);g.addColorStop(1,'rgba(8,9,10,0)');x.globalCompositeOperation='lighten';x.fillStyle=g;x.fillRect(0,gy-r,W,2*r);x.globalCompositeOperation='source-over';
-    for(let j=Math.ceil(Math.max(gy-r,y+8)/32)*32;j<gy+r;j+=32)for(let i=16;i<W;i+=32){const f=1-Math.hypot(i-gx,j-gy)/r;if(f>0){x.fillStyle=`rgba(255,255,255,${.09*Math.min(1,f*1.6)})`;x.fillRect(i-1,j-1,3,3)}}};
-  const tag=([n,en,ko],px,py,size)=>{const w=text(x,n,px,py,size,{w:400,fam:MONO,col:RED});text(x,K?ko:en,px+w+size*.6,py,size*(K?.96:.9),{w:400,fam:K?SANS:MONO,col:MUTE,ls:K?0:.06})};
-  x.fillStyle='#08090a';x.fillRect(0,0,W,c.height);
+// A page drawn on one canvas and exported as adjoining slices, so each area can carry its own link.
+// Slices in a row share the width equally; the README stacks them without gaps. s.y is the current top edge.
+function sheet(W,H,K){const [c,x]=canvas(W,H),slices=[];x.fillStyle='#08090a';x.fillRect(0,0,W,H);
+  const s={x,y:0,
+    row(h,...names){names.forEach((n,i)=>slices.push([n,W/names.length*i,s.y,W/names.length,h]));s.y+=h},
+    rule(at,l=0,r=W){x.fillStyle='rgba(247,246,240,.13)';x.fillRect(l,at-1,r-l,2)},
+    post(at,top,h){x.fillStyle='rgba(247,246,240,.13)';x.fillRect(at-1,top,2,h)},
+    // leave room for a row drawn by live.py
+    live(h){s.y+=h},
+    // glows only ever lighten what is already drawn; dots stay out of earlier sections
+        glow(gx,gy,r,a=1){const g=x.createRadialGradient(gx,gy,0,gx,gy,r);g.addColorStop(0,`rgba(30,33,35,${a})`);g.addColorStop(1,'rgba(8,9,10,0)');x.globalCompositeOperation='lighten';x.fillStyle=g;x.fillRect(0,gy-r,W,2*r);x.globalCompositeOperation='source-over';
+      for(let j=Math.ceil(Math.max(gy-r,s.y+8)/32)*32;j<gy+r;j+=32)for(let i=16;i<W;i+=32){const f=1-Math.hypot(i-gx,j-gy)/r;if(f>0){x.fillStyle=`rgba(255,255,255,${.09*Math.min(1,f*1.6)})`;x.fillRect(i-1,j-1,3,3)}}},
+    tag([n,en,ko],px,py,size){const w=text(x,n,px,py,size,{w:400,fam:MONO,col:RED});text(x,K?ko:en,px+w+size*.6,py,size*(K?.96:.9),{w:400,fam:K?SANS:MONO,col:MUTE,ls:K?0:.06})},
+    async export(prefix,suffix){const h=s.y,[o,z]=canvas(W,h),lines=[];z.beginPath();z.roundRect(0,0,W,h,28);z.clip();z.drawImage(c,0,0);border(z,W,h,28);
+      for(const [n,l,tp,w,hh] of slices){const [e,p]=canvas(w,hh);p.drawImage(o,l,tp,w,hh,0,0,w,hh);lines.push(await save(e,`${prefix}-${n}${suffix}.webp`))}
+      return lines}};
+  return s}
+
+// The organization page
+async function poster(K,C){const L=K?1:0,W=C?900:1800,M=C?46:96,t=k=>COPY[k][L],s=sheet(W,C?8000:7000,K),{x,rule,post,glow,tag}=s;
+  let y=0;const row=(...a)=>{s.row(...a);y=s.y};
 
   // opening
   const hero=C?await part('source/hero-compact.webp',5,5,1350,958,W,0,0):await part('source/hero.webp',5,5,2390,950,W,0,0);
@@ -153,11 +150,7 @@ async function poster(K,C){const L=K?1:0,W=C?900:1800,M=C?46:96,[c,x]=canvas(W,C
     text(x,'Decepticon',M-6,y+900,152,{ls:-.05});text(x,t('decepticon'),M,y+984,60,{w:400,col:SUB,ls:-.01});const e=para(x,[[t('about'),{col:MUTE}]],M,y+1064,W-2*M,44,60);row(e+70-y,'decepticon')}
   else{glow(1330,y+400,820);knot(x,1335,y+394,104,2.5);tag(LABEL.decepticon,M,y+128,38);arrow(x,W-M-44,y+88,44,4);
     text(x,'Decepticon',M-7,y+326,158,{ls:-.05});text(x,t('decepticon'),M,y+424,60,{w:400,col:SUB,ls:-.01});para(x,[[t('about'),{col:MUTE}]],M,y+520,660,38,56);row(790,'decepticon')}
-  {const h=C?(K?380:430):200,w=W/2;rule(y);post(w,y,h);
-    const stat=(l,a,b,s1,s2)=>{const by=y+(C?112:126),n=text(x,a,l,by,C?88:80,{ls:-.045}),n2=b?text(x,b,l+n,by,C?88:80,{w:400,col:MUTE,ls:-.045}):0;
-      if(C){const e=para(x,[[s1,{}]],l,y+178,w-M-34,38,50);para(x,[[s2,{col:MUTE}]],l,e+54,w-M-30,36,48)}
-      else{const q=l+n+n2+32;text(x,s1,q,y+92,34,{w:400});para(x,[[s2,{col:MUTE}]],q,y+136,(l<w?w:W)-q-40,30,38)}};
-    stat(M,SCORE[0],C?'/'+SCORE[1]:' / '+SCORE[1],t('score'),t('method'));stat(w+(C?40:60),STARS,'',t('stars'),t('open'));row(h,'score','stars')}
+  rule(y);s.live(C?(K?380:430):200);y=s.y;
   {rule(y);const code=C?['curl -fsSL \\','  https://decepticon.red/install \\','  -o /tmp/decepticon-install.sh','less /tmp/decepticon-install.sh','bash /tmp/decepticon-install.sh','decepticon onboard','decepticon']
       :['curl -fsSL https://decepticon.red/install \\','  -o /tmp/decepticon-install.sh','less /tmp/decepticon-install.sh','bash /tmp/decepticon-install.sh','decepticon onboard','decepticon'];
     const px=C?M:840,pw=W-M-px,lh=C?58:52,fs=C?34:28;let top=y+76,h;
@@ -208,9 +201,7 @@ async function poster(K,C){const L=K?1:0,W=C?900:1800,M=C?46:96,[c,x]=canvas(W,C
       if(C)para(x,[[a,{w:500}]],m,y+84,w-46,42,52);else{text(x,a,m-2,y+108,46,{ls:-.035});para(x,[[b,{col:MUTE}]],m,y+164,w-(i==1?90:130),32,46)}});
     row(h,'contribute','report','contact')}
 
-  const [o,z]=canvas(W,y);z.beginPath();z.roundRect(0,0,W,y,28);z.clip();z.drawImage(c,0,0);border(z,W,y,28);
-  for(const [n,l,tp,w,h] of slices){const [q,p]=canvas(w,h);p.drawImage(o,l,tp,w,h,0,0,w,h);lines.push(await save(q,`page-${n}${K?'-ko':''}${C?'-compact':''}.webp`))}
-  return lines}
+  return s.export('page',(K?'-ko':'')+(C?'-compact':''))}
 // 1280x640 link previews for each repository's social preview setting
 async function social(name,title,sub){const w=1280,h=640,[c,x]=base(w,h,0,930,310,720,560);
   if(name=='decepticon')knot(x,985,318,74,1.9);else if(name=='portage')carry(x,925,325,168,1.9);
@@ -223,7 +214,9 @@ async function run(){document.querySelectorAll('canvas').forEach(c=>c.remove());
   const hangul=[...new Set(JSON.stringify([LABEL,COPY,LEADERS]).match(/[가-힣]/g))].join('');
   await Promise.all(['400','500'].map(w=>document.fonts.load(w+' 40px "Noto Sans KR"',hangul)));
   const r=[];for(const K of [0,1])for(const C of [0,1])r.push(...await poster(K,C));
-  for(const C of [0,1])r.push(await banner(C));
+  await Promise.all(['500 40px Geist','400 40px Geist','400 40px "Geist Mono"','italic 400 40px "Instrument Serif"'].map(f=>document.fonts.load(f,JSON.stringify(README))));
+  await Promise.all(['400','500'].map(w=>document.fonts.load(w+' 40px "Noto Sans KR"',JSON.stringify(README).match(/[가-힣]/g).join(''))));
+  for(const L of [0,1,2])for(const C of [0,1])r.push(...await readme(L,C));
   for(const a of [['decepticon','Decepticon','Red team agents'],['autobot','AutoBot','Blue team defense'],['quantum-agent','Quantum Agent','Agent runtime in Rust'],['portage','portage','Agent session transfer'],['vigilo','Vigilo','Smart contract research']])r.push(await social(...a));
   return r}
 run().then(r=>{document.title='Done: '+r.length+' files';console.log(r.join('\n'))},e=>{document.title='Failed: '+e.message;console.error(e)});
