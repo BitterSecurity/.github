@@ -2,7 +2,8 @@
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Noto+Sans+KR:wght@400;500&display=block">
 <body style="background:#888"><script>
 // Edit these, then reload the page opened by render.py.
-const SCORE = ['102', '104'];
+const SCORE = ['102', '104'], STARS = '31k+';
+// number, English, Korean
 const LABEL = {
   decepticon: ['01', 'RELEASED', '정식 배포'],
   autobot: ['02', 'PROTOTYPE', '프로토타입'],
@@ -10,8 +11,37 @@ const LABEL = {
   portage: ['04', 'RELEASED', '정식 배포'],
   vigilo: ['05', 'SOURCE ONLY', '소스만 공개'],
 };
+// each entry is [English, Korean]; in headings *word* is set in the italic serif
+const COPY = {
+  lead: ['AI systems for authorized cybersecurity research.', '허가받은 환경에서 사이버 보안을 연구하는 AI 시스템을 만듭니다.'],
+  intro: ['We bring red teams and defenders together to study how security holds up when conditions change.', '레드팀과 방어팀이 함께 환경이 달라져도 방어 체계가 효과적으로 작동하는지 연구합니다.'],
+  nav: [['Website', 'Docs', 'Discord', 'LinkedIn', '한국어'], ['홈페이지', '문서', 'Discord', 'LinkedIn', 'English']],
+  decepticon: ['Red team agents', '레드팀 에이전트'],
+  about: ['Coordinates specialist agents, tools and evidence inside the scope you approve.', '사용자가 승인한 범위 안에서 전문 에이전트, 도구와 증거를 함께 관리합니다.'],
+  score: ['XBOW challenges solved', 'XBOW 챌린지 해결'],
+  method: ['Black-box, vulnerability tags given as hints', '블랙박스, 취약점 태그를 힌트로 제공'],
+  stars: ['GitHub stars', 'GitHub 스타'],
+  open: ['Open source, developed in public', '오픈 소스로 공개 개발'],
+  install: ['Install', '설치'],
+  needs: ['macOS, Linux and WSL2, with Docker Compose v2. Windows has its own steps.', 'macOS, Linux, WSL2에서 Docker Compose v2로 실행합니다. Windows 설치 방법은 별도로 안내합니다.'],
+  scope: ['Test only systems you are authorized to test.', '허가받은 시스템에서만 테스트하세요.'],
+  projects: ['More *projects*', '다른 프로젝트'],
+  all: ['All repositories', '전체 저장소'],
+  autobot: ['Blue team defense', '블루팀 방어'],
+  'quantum-agent': ['Agent runtime', '에이전트 런타임'],
+  portage: ['Agent session transfer', '에이전트 세션 이전'],
+  vigilo: ['Smart contract research', '스마트 계약 연구'],
+  learn: ['How we *learn*', '연구 방식'],
+  compare: ['When defenders make a change, we compare the results with the original findings.', '방어팀이 개선한 결과를 처음에 수집한 근거와 비교합니다.'],
+  ask: ['What improved? Does the same defense work in a different environment?', '무엇이 개선되었을까요? 다른 환경에서도 같은 효과가 있을까요?'],
+  ends: [['Research', 'Defense'], ['연구', '방어']],
+  founders: ['The *founders*', '공동 창업자'],
+  founder: ['CO-FOUNDER', '공동 창업자'],
+  foot: [[['Contribute', 'Pick a project and open a pull request'], ['Report a vulnerability', 'Privately, through the security policy'], ['Contact', 'contact@bittersecurity.com']],
+    [['기여하기', '프로젝트를 골라 풀 리퀘스트를 보내 주세요'], ['취약점 제보', '보안 정책에 따라 비공개로 제보해 주세요'], ['문의', 'contact@bittersecurity.com']]],
+};
+const NAMES = {autobot: 'AutoBot', 'quantum-agent': 'Quantum Agent', portage: 'portage', vigilo: 'Vigilo'};
 // crop: left, top and width in source pixels, chosen so every head has the same size and height. gain evens out exposure.
-const FOUNDER = ['CO-FOUNDER', '공동 창업자'];
 const LEADERS = {
   minseok: {name: ['Minseok', 'Choi'], role: ['The Creator', '크리에이터'], crop: [6, 4, 432], gain: .9},
   markus: {name: ['Markus', 'Halvorsen'], role: ['Security Researcher', '보안 연구원'], crop: [32, 31, 729], gain: 1.1},
@@ -19,10 +49,10 @@ const LEADERS = {
 };
 
 const BONE='#f7f6f0', SUB='#d7d8d5', MUTE='#a3a0a0', RED='#fb605e';
-const SANS='Geist, "Noto Sans KR", sans-serif', MONO='"Geist Mono", "Noto Sans KR", monospace';
+const SANS='Geist, "Noto Sans KR", sans-serif', MONO='"Geist Mono", "Noto Sans KR", monospace', SERIF='"Instrument Serif"';
 const img=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
 function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]}
-function text(x,s,px,py,size,{w=500,fam=SANS,col=BONE,ls=0}={}){x.font=`${w} ${size}px ${fam}`;x.letterSpacing=ls*size+'px';x.fillStyle=col;x.textBaseline='alphabetic';x.fillText(s,px,py);const m=x.measureText(s).width;x.letterSpacing='0px';return m}
+function text(x,s,px,py,size,{w=500,fam=SANS,col=BONE,ls=0,it=''}={}){x.font=`${it}${w} ${size}px ${fam}`;x.letterSpacing=ls*size+'px';x.fillStyle=col;x.textBaseline='alphabetic';x.fillText(s,px,py);const m=x.measureText(s).width;x.letterSpacing='0px';return m}
 // size at which s is `width` wide
 function fit(x,s,width,w,ls){x.font=`${w} 100px ${SANS}`;x.letterSpacing=ls*100+'px';const m=x.measureText(s).width;x.letterSpacing='0px';return width/m*100}
 function base(w,h,r,gx,gy,gr,dotsFrom){const [c,x]=canvas(w,h);
@@ -62,65 +92,138 @@ function carry(x,cx,cy,S,lw){
   for(const s of seg){const d=Math.max(0,Math.min(1,(s.z+1.4)/2.8));x.beginPath();x.moveTo(...X(s.p));x.lineTo(...X(s.q));x.strokeStyle=s.red?`rgba(255,72,70,${.3+.65*d})`:`rgba(247,246,240,${(s.rim?.45:.1)+.5*d})`;x.lineWidth=s.w;x.stroke()}
 }
 const save=async(c,n)=>{const b=await new Promise(r=>c.toBlob(r,n.endsWith('.jpg')?'image/jpeg':'image/webp',.92));const a=await fetch('/'+n,{method:'POST',body:b});if(!a.ok)throw new Error(n+': '+a.status);c.style.width='700px';document.body.append(c);return n+' '+b.size};
-function label(x,[n,en,ko],K,l,b,size,C){if(C&&en=='SOURCE ONLY')en='SOURCE';const w=text(x,n,l,b,size,{w:400,fam:MONO,col:RED});text(x,K?ko:en,l+w+size*.65,b,K?size*.94:size*.86,{w:400,fam:K?SANS:MONO,col:MUTE,ls:K?0:.06})}
-async function relabel(name,K,C){ // keep the original art, repaint only the number strip
-  const i=await img(`source/${name}${K?'-ko':''}${C?'-compact':''}.webp`),[c,x]=canvas(i.width,i.height);x.drawImage(i,0,0);
-  const [l,t,w,h]=C?[40,40,90,66]:[48,50,70,50];
-  // stretch the clean columns just right of the number over it, so the gradient continues
-  x.drawImage(i,l+w,t,8,h,l,t,w,h);
-  label(x,LABEL[name],K,C?49:57,90,C?50:38,C);
-  return save(c,`${name}${K?'-ko':''}${C?'-compact':''}.webp`)}
-async function portage(K,C){const [w,h]=C?[840,840]:[1080,436],[c,x]=C?base(w,h,28,420,380,560,-400):base(w,h,28,860,218,620,520);
-  C?carry(x,420,352,138,1.7):carry(x,815,226,112,1.5);
-  label(x,LABEL.portage,K,C?49:57,90,C?50:38);arrow(x,C?746:998,C?50:51,C?44:32,C?4:3.5);
-  const ts=C?fit(x,'Decepticon',538,500,-.045):fit(x,'Decepticon',439,500,-.045),ss=C?fit(x,'Red team agents',552,400,-.01):fit(x,'Red team agents',352,400,-.01);
-  text(x,'portage',C?50:57,C?641:263,ts,{ls:-.045});text(x,K?'에이전트 세션 이전':'Agent session transfer',C?51:58,C?761:353,ss,{w:400,col:SUB,ls:-.01});
-  border(x,w,h,28);return save(c,`portage${K?'-ko':''}${C?'-compact':''}.webp`)}
-async function decepticon(K,C,own){const [w,h]=C?[1360,1280]:[2400,900],[c,x]=C?base(w,h,36,680,430,900,-400):base(w,h,36,1800,450,1250,1050);
+// Decepticon's own README banner
+async function banner(C){const [w,h]=C?[1360,1280]:[2400,900],[c,x]=C?base(w,h,36,680,430,900,-400):base(w,h,36,1800,450,1250,1050);
   C?knot(x,690,420,100,2.4):knot(x,1770,438,118,2.8);
   const m=C?72:120;
-  if(!own){const n=text(x,LABEL.decepticon[0],m,C?118:142,C?58:46,{w:400,fam:MONO,col:RED});text(x,LABEL.decepticon[K?2:1],m+n+(C?36:30),C?118:142,C?50:40,{w:400,fam:K?SANS:MONO,col:MUTE,ls:K?0:.06});
-  arrow(x,C?1220:2226,C?74:96,C?64:58,6)}
   text(x,'Decepticon',m-6,C?930:384,C?190:212,{ls:-.05});
-  text(x,K?'레드팀 에이전트':'Red team agents',m,C?1034:500,C?66:68,{w:400,col:SUB,ls:-.01});
+  text(x,'Red team agents',m,C?1034:500,C?66:68,{w:400,col:SUB,ls:-.01});
   const y=C?1210:756;x.strokeStyle='rgba(241,240,234,.16)';x.lineWidth=2;x.beginPath();x.moveTo(m,y-(C?112:140));x.lineTo(C?w-m:1120,y-(C?112:140));x.stroke();
   const s=text(x,SCORE[0],m,y,C?84:96,{ls:-.04}),s2=text(x,' / '+SCORE[1],m+s,y,C?84:96,{w:400,col:MUTE,ls:-.04}),q=m+s+s2+(C?36:44);
-  text(x,K?'XBOW 챌린지 해결':'XBOW challenges solved',q,y-(C?42:44),C?48:42,{w:400,col:BONE});
-  text(x,K?'블랙박스, 취약점 태그를 힌트로 제공':'Black-box, vulnerability tags given as hints',q,y+(C?16:10),C?42:36,{w:400,col:MUTE});
-  border(x,w,h,36);return save(c,`${own?'readme-banner':'decepticon'}${K?'-ko':''}${C?'-compact':''}.webp`)}
-// monochrome portrait that fades into the card; the compact version stays legible at a third of a phone screen
-async function leader(id,K,C){const [w,h]=C?[480,920]:[864,1152],{name,role,crop:[l,t,s],gain}=LEADERS[id],[c,x]=base(w,h,28,w/2,h*.3,h*.7,1e4);
-  const i=await img(`source/portrait-${id}.webp`),k=w/s,ph=Math.min(h,Math.floor((i.height-t)*k)),[p,y]=canvas(w,ph);
+  text(x,COPY.score[0],q,y-(C?42:44),C?48:42,{w:400});
+  text(x,COPY.method[0],q,y+(C?16:10),C?42:36,{w:400,col:MUTE});
+  border(x,w,h,36);return save(c,`readme-banner${C?'-compact':''}.webp`)}
+
+// drop the card background of an original drawing so only the object is left, to be added with 'screen'
+async function cutout(name,n=44){const i=await img(`source/${name}-compact.webp`),[m,y]=canvas(605,550);y.drawImage(i,150,60,550,500,0,0,605,550);
+  floor(y,605,550,n);  feather(y,605,550,.05,.05);return m}
+// subtract a background level and stretch the rest back to full range
+function floor(y,w,h,n){const d=y.getImageData(0,0,w,h);for(let k=0;k<d.data.length;k++)if(k%4<3)d.data[k]=Math.max(0,d.data[k]-n)*255/(255-n);y.putImageData(d,0,0)}
+function feather(y,w,h,fx,fy){y.globalCompositeOperation='destination-in';
+  for(const [g,f] of [[y.createLinearGradient(0,0,w,0),fx],[y.createLinearGradient(0,0,0,h),fy]])if(f){g.addColorStop(0,'transparent');g.addColorStop(f,'#000');g.addColorStop(1-f,'#000');g.addColorStop(1,'transparent');y.fillStyle=g;y.fillRect(0,0,w,h)}
+  y.globalCompositeOperation='source-over'}
+// part of a picture, resized to w wide, with soft edges
+async function part(src,sx,sy,sw,sh,w,fx,fy){const i=await img(src),h=Math.round(sh*w/sw),[c,y]=canvas(w,h);y.imageSmoothingQuality='high';y.drawImage(i,sx,sy,sw,sh,0,0,w,h);feather(y,w,h,fx,fy);return c}
+async function portrait(id,w,h){const {crop:[l,t,s],gain}=LEADERS[id],i=await img(`source/portrait-${id}.webp`),k=w/s,ph=Math.min(h,Math.floor((i.height-t)*k)),[p,y]=canvas(w,ph);
   y.imageSmoothingQuality='high';y.drawImage(i,l,t,s,ph/k,0,0,w,ph);
   const d=y.getImageData(0,0,w,ph),a=d.data;
   for(let j=0;j<a.length;j+=4){const v=Math.min(1,(a[j]*.3+a[j+1]*.59+a[j+2]*.11)/255*gain),o=255*(v*.55+v*v*(3-2*v)*.45);a[j]=o;a[j+1]=o;a[j+2]=o*.985}
-  y.putImageData(d,0,0);x.drawImage(p,0,0);
-  const shade=(g,stops)=>{for(const [o,q] of stops)g.addColorStop(o,`rgba(8,9,10,${q})`);x.fillStyle=g;x.fillRect(0,0,w,h)};
-  shade(x.createRadialGradient(w/2,w*.45,w*.38,w/2,w*.45,w*.85),[[0,0],[1,.8]]);
-  shade(x.createLinearGradient(0,w*(C?.72:.66),0,w*(C?1.08:1.02)),[[0,0],[.5,.6],[1,1]]);
-  const m=C?34:56,lang=K?1:0;
-  text(x,FOUNDER[lang],m,C?560:922,C?(K?56:52):(K?38:36),{w:400,fam:K?SANS:MONO,col:RED,ls:K?0:.06});
-  if(C){name.forEach((n,j)=>text(x,n,m-3,650+j*80,82,{ls:-.045}));
-    (K?[role[1]]:role[0].split(' ')).forEach((r,j)=>text(x,r,m,802+j*62,58,{w:400,col:SUB,ls:-.01}))}
-  else{text(x,name.join(' '),m-4,1018,84,{ls:-.045});text(x,role[lang],m,1088,46,{w:400,col:SUB,ls:-.01})}
-  C?arrow(x,408,38,34,4.5):arrow(x,770,54,40,4);
-  border(x,w,h,28);return save(c,`${id}${K?'-ko':''}${C?'-compact':''}.webp`)}
+  y.putImageData(d,0,0);
+  // dissolve the sides and the top into the shared backdrop drawn by poster()
+  feather(y,w,ph,.2,0);y.globalCompositeOperation='destination-in';
+  const g=y.createLinearGradient(0,0,0,ph);for(const [o,q] of [[0,0],[.14,1],[.6,1],[.93,0]])g.addColorStop(o,`rgba(0,0,0,${q})`);y.fillStyle=g;y.fillRect(0,0,w,ph);
+  return p}
+// draw words from left to right and break at width; runs are [string, style] pairs. Returns the last baseline.
+function para(x,runs,px,py,width,size,lh){let cx=0,y=py;
+  for(const [s,o] of runs)for(const word of s.split(' ')){x.font=`${o.w||400} ${size}px ${SANS}`;x.letterSpacing=-.01*size+'px';const m=x.measureText(word).width,sp=x.measureText(' ').width;x.letterSpacing='0px';
+    if(cx&&cx+m>width){cx=0;y+=lh}text(x,word,px+cx,y,size,{w:400,ls:-.01,...o});cx+=m+sp}
+  return y}
+function heading(x,s,px,py,size){for(const [i,t] of s.split('*').entries())if(t)px+=i%2?text(x,t,px,py,size*1.14,{w:400,fam:SERIF,it:'italic ',ls:-.02}):text(x,t,px,py,size,{ls:-.045})}
+
+// The organization page: one drawing, exported as adjoining slices so each area can carry its own link.
+// Slices in a row share the width equally; README.md stacks them without gaps.
+async function poster(K,C){const L=K?1:0,W=C?900:1800,M=C?46:96,[c,x]=canvas(W,C?8000:7000),slices=[],t=k=>COPY[k][L],lines=[];
+  let y=0;const row=(h,...names)=>{names.forEach((n,i)=>slices.push([n,W/names.length*i,y,W/names.length,h]));y+=h};
+  const rule=(at,l=0,r=W)=>{x.fillStyle='rgba(247,246,240,.13)';x.fillRect(l,at-1,r-l,2)},post=(at,top,h)=>{x.fillStyle='rgba(247,246,240,.13)';x.fillRect(at-1,top,2,h)};
+  const glow=(gx,gy,r,a=1)=>{const g=x.createRadialGradient(gx,gy,0,gx,gy,r);g.addColorStop(0,`rgba(30,33,35,${a})`);g.addColorStop(1,'rgba(8,9,10,0)');x.globalCompositeOperation='lighten';x.fillStyle=g;x.fillRect(0,gy-r,W,2*r);x.globalCompositeOperation='source-over';
+    for(let j=Math.ceil(Math.max(gy-r,y+8)/32)*32;j<gy+r;j+=32)for(let i=16;i<W;i+=32){const f=1-Math.hypot(i-gx,j-gy)/r;if(f>0){x.fillStyle=`rgba(255,255,255,${.09*Math.min(1,f*1.6)})`;x.fillRect(i-1,j-1,3,3)}}};
+  const tag=([n,en,ko],px,py,size)=>{const w=text(x,n,px,py,size,{w:400,fam:MONO,col:RED});text(x,K?ko:en,px+w+size*.6,py,size*(K?.96:.9),{w:400,fam:K?SANS:MONO,col:MUTE,ls:K?0:.06})};
+  x.fillStyle='#08090a';x.fillRect(0,0,W,c.height);
+
+  // opening
+  const hero=C?await part('source/hero-compact.webp',5,5,1350,958,W,0,0):await part('source/hero.webp',5,5,2390,950,W,0,0);
+  {const y2=hero.getContext('2d'),g=y2.createLinearGradient(0,hero.height*.8,0,hero.height);g.addColorStop(0,'#000');g.addColorStop(1,'transparent');y2.globalCompositeOperation='destination-in';y2.fillStyle=g;y2.fillRect(0,0,W,hero.height)}
+  x.drawImage(hero,0,0);
+  {const e=para(x,[[t('lead'),{}],[t('intro'),{col:MUTE}]],M,hero.height+(C?52:62),W-2*M,C?46:50,C?64:70);row(e+(C?70:86),'hero')}
+  {const h=C?116:112;rule(y);rule(y+h);t('nav').forEach((n,i)=>{const w=W/5;if(i)post(i*w,y,h);if(C){x.font=`400 34px ${SANS}`;text(x,n,i*w+(w-x.measureText(n).width)/2,y+70,34,{w:400})}else{text(x,n,i*w+(i?44:M),y+68,34,{w:400});arrow(x,i==4?W-M-20:(i+1)*w-62,y+46,20,2.5)}});
+    row(h,'nav-website','nav-docs','nav-discord','nav-linkedin','nav-language')}
+
+  // Decepticon
+  if(C){glow(450,y+400,620);knot(x,455,y+400,88,2.2);tag(LABEL.decepticon,M,y+92,40);arrow(x,W-M-44,y+56,44,4);
+    text(x,'Decepticon',M-6,y+900,152,{ls:-.05});text(x,t('decepticon'),M,y+984,60,{w:400,col:SUB,ls:-.01});const e=para(x,[[t('about'),{col:MUTE}]],M,y+1064,W-2*M,44,60);row(e+70-y,'decepticon')}
+  else{glow(1330,y+400,820);knot(x,1335,y+394,104,2.5);tag(LABEL.decepticon,M,y+128,38);arrow(x,W-M-44,y+88,44,4);
+    text(x,'Decepticon',M-7,y+326,158,{ls:-.05});text(x,t('decepticon'),M,y+424,60,{w:400,col:SUB,ls:-.01});para(x,[[t('about'),{col:MUTE}]],M,y+520,660,38,56);row(790,'decepticon')}
+  {const h=C?(K?380:430):200,w=W/2;rule(y);post(w,y,h);
+    const stat=(l,a,b,s1,s2)=>{const by=y+(C?112:126),n=text(x,a,l,by,C?88:80,{ls:-.045}),n2=b?text(x,b,l+n,by,C?88:80,{w:400,col:MUTE,ls:-.045}):0;
+      if(C){const e=para(x,[[s1,{}]],l,y+178,w-M-34,38,50);para(x,[[s2,{col:MUTE}]],l,e+54,w-M-30,36,48)}
+      else{const q=l+n+n2+32;text(x,s1,q,y+92,34,{w:400});para(x,[[s2,{col:MUTE}]],q,y+136,(l<w?w:W)-q-40,30,38)}};
+    stat(M,SCORE[0],C?'/'+SCORE[1]:' / '+SCORE[1],t('score'),t('method'));stat(w+(C?40:60),STARS,'',t('stars'),t('open'));row(h,'score','stars')}
+  {rule(y);const code=C?['curl -fsSL \\','  https://decepticon.red/install \\','  -o /tmp/decepticon-install.sh','less /tmp/decepticon-install.sh','bash /tmp/decepticon-install.sh','decepticon onboard','decepticon']
+      :['curl -fsSL https://decepticon.red/install \\','  -o /tmp/decepticon-install.sh','less /tmp/decepticon-install.sh','bash /tmp/decepticon-install.sh','decepticon onboard','decepticon'];
+    const px=C?M:840,pw=W-M-px,lh=C?58:52,fs=C?34:28;let top=y+76,h;
+    text(x,t('install'),M-3,y+(C?116:140),C?76:72,{ls:-.045});
+    const e=para(x,[[t('needs'),{col:MUTE}]],M,y+(C?190:214),C?W-2*M:600,C?42:34,C?58:50),e2=para(x,[[t('scope'),{}]],M,e+(C?72:66),C?W-2*M:600,C?42:34,C?58:50);
+    if(C)top=e2+56;const ph=code.length*lh+(C?64:72);h=top+ph+76-y;
+    x.beginPath();x.roundRect(px,top,pw,ph,16);x.fillStyle='#101214';x.fill();x.strokeStyle='rgba(247,246,240,.14)';x.lineWidth=2;x.stroke();
+    code.forEach((l,i)=>{const by=top+(C?32:36)+lh*(i+.68),cont=l.startsWith(' ');if(!cont)text(x,'$',px+36,by,fs,{w:400,fam:MONO,col:RED});text(x,l.trimStart(),px+36+fs*(cont?2.4:1.2)-(C&&cont?fs*.6:0),by,fs,{w:400,fam:MONO,col:SUB})});
+    row(h,'install')}
+
+  // projects
+  {rule(y);const h=C?210:250;heading(x,t('projects'),M-3,y+(C?136:160),C?84:96);
+    if(!C){x.font=`400 34px ${SANS}`;const m=x.measureText(t('all')).width;text(x,t('all'),W-M-44-m,y+154,34,{w:400,col:SUB});arrow(x,W-M-22,y+132,22,2.5)}else arrow(x,W-M-40,y+92,40,4);
+    row(h,'projects')}
+  for(const pair of [['autobot','quantum-agent'],['portage','vigilo']]){const w=W/2,h=C?640:500;rule(y);post(w,y,h);
+    for(const [i,n] of pair.entries()){const l=i*w+(i?(C?40:60):M),ox=C?i*w+w/2:(i+1)*w-(i?250:220),oy=y+(C?258:252);x.save();x.beginPath();x.rect(i*w+(i?1:0),y+1,w-1,h-1);x.clip();glow(ox,oy,C?330:430,.9);
+      if(n=='portage')carry(x,ox,oy,C?78:96,C?1.4:1.5);else{const a=await cutout(n,30),aw=C?390:440;x.globalCompositeOperation='screen';x.drawImage(a,ox-aw/2,oy-aw*.455,aw,aw*.91);x.globalCompositeOperation='source-over'}x.restore();
+      tag(LABEL[n],l,y+(C?72:84),C?34:34);
+      if(C){text(x,NAMES[n],l-3,y+504,54,{ls:-.045});para(x,[[t(n),{col:MUTE}]],l,y+560,w-72,38,46)}
+      else{arrow(x,(i+1)*w-(i?M:60)-30,y+56,30,3);text(x,NAMES[n],l-3,y+380,68,{ls:-.045});text(x,t(n),l,y+440,36,{w:400,col:MUTE,ls:-.01})}}
+    row(h,...pair)}
+
+  // research
+  {rule(y);const [a,b]=t('ends');glow(W/2,y+(C?760:560),C?600:900,.8);heading(x,t('learn'),M-3,y+(C?140:170),C?84:96);
+    const e=para(x,[[t('compare'),{col:MUTE}],[t('ask'),{}]],C?M:840,y+(C?222:122),C?W-2*M:860,C?44:38,C?60:56);
+    const art=C?await part('source/research-compact.webp',130,8,1100,440,W,.06,.08):await part('source/research.webp',560,6,1280,480,1240,.08,.06),ay=C?e+50:y+330;
+    floor(art.getContext('2d'),art.width,art.height,24);x.globalCompositeOperation='screen';x.drawImage(art,(W-art.width)/2,ay);x.globalCompositeOperation='source-over';
+    const end=(s,right,by,size)=>{const o=K?{ls:-.02}:{w:400,fam:SERIF,it:'italic ',ls:-.02};x.font=`${o.it||''}${o.w||500} ${size}px ${o.fam||SANS}`;const m=x.measureText(s).width;text(x,s,right?W-M-m:M,by,size,o)};
+    if(C){end(a,0,ay+art.height+44,K?60:84);end(b,1,ay+art.height+44,K?60:84);row(ay+art.height+110-y,'research')}
+    else{end(a,0,ay+250,K?68:100);end(b,1,ay+250,K?68:100);row(ay+art.height+40-y,'research')}}
+
+  // founders
+  {rule(y);const title=y+(C?136:160);row(C?180:220,'founders');
+    const w=W/3,h=C?680:850,ph=C?400:720;
+    {const up=C?70:110,g=x.createLinearGradient(0,y-up,0,y+ph*.9);for(const [o,v] of [[0,0],[.16,.7],[.4,1],[.66,.6],[1,0]])g.addColorStop(o,`rgba(58,59,60,${v})`);x.fillStyle=g;x.fillRect(0,y-up,W,ph*.9+up);}
+    for(const [i,id] of Object.keys(LEADERS).entries())x.drawImage(await portrait(id,w,ph),i*w,y);
+    {const e=x.createLinearGradient(0,0,W,0);for(const [o,v] of [[0,1],[.05,.7],[.12,0],[.88,0],[.95,.7],[1,1]])e.addColorStop(o,`rgba(8,9,10,${v})`);x.fillStyle=e;x.fillRect(0,title+(C?-60:-70),W,ph*.9+(C?100:130))}
+    heading(x,t('founders'),M-3,title,C?84:96);
+    for(const [i,id] of Object.keys(LEADERS).entries()){const l=LEADERS[id],m=i*w+(C?(i?24:36):(i?50:M));
+      if(C){text(x,t('founder'),m,y+418,K?34:33,{w:400,fam:K?SANS:MONO,col:RED,ls:K?0:.04});l.name.forEach((n,j)=>text(x,n,m-2,y+480+j*52,53,{ls:-.045}));(K?[l.role[1]]:l.role[0].split(' ')).forEach((r,j)=>text(x,r,m,y+588+j*44,38,{w:400,col:MUTE,ls:-.01}))}
+      else{text(x,t('founder'),m,y+676,K?32:30,{w:400,fam:K?SANS:MONO,col:RED,ls:K?0:.06});text(x,l.name.join(' '),m-3,y+746,60,{ls:-.045});text(x,l.role[L],m,y+800,36,{w:400,col:MUTE,ls:-.01})}}
+    row(h,...Object.keys(LEADERS));
+    const lh=C?110:104;rule(y);rule(y+lh);for(let i=0;i<3;i++){if(i)post(i*w,y,lh);const m=i*w+(C?(i?24:36):(i?50:M));text(x,'LinkedIn',m,y+(C?67:64),C?36:32,{w:400});arrow(x,(i+1)*w-(C?52:(i==2?M+20:70)),y+(C?44:42),C?22:20,2.5)}
+    row(lh,...Object.keys(LEADERS).map(n=>'linkedin-'+n))}
+
+  // ways in
+  {const w=W/3,h=C?230:270;t('foot').forEach(([a,b],i)=>{if(i)post(i*w,y,h);const m=i*w+(C?(i?24:36):(i?50:M));
+      if(C)para(x,[[a,{w:500}]],m,y+84,w-46,42,52);else{text(x,a,m-2,y+108,46,{ls:-.035});para(x,[[b,{col:MUTE}]],m,y+164,w-(i==1?90:130),32,46)}});
+    row(h,'contribute','report','contact')}
+
+  const [o,z]=canvas(W,y);z.beginPath();z.roundRect(0,0,W,y,28);z.clip();z.drawImage(c,0,0);border(z,W,y,28);
+  for(const [n,l,tp,w,h] of slices){const [q,p]=canvas(w,h);p.drawImage(o,l,tp,w,h,0,0,w,h);lines.push(await save(q,`page-${n}${K?'-ko':''}${C?'-compact':''}.webp`))}
+  return lines}
 // 1280x640 link previews for each repository's social preview setting
 async function social(name,title,sub){const w=1280,h=640,[c,x]=base(w,h,0,930,310,720,560);
   if(name=='decepticon')knot(x,985,318,74,1.9);else if(name=='portage')carry(x,925,325,168,1.9);
-  else{const i=await img(`source/${name}-compact.webp`),[m,y]=canvas(605,550);y.drawImage(i,150,60,550,500,0,0,605,550);
-    // drop the card background so only the drawing is added to this one
-    const d=y.getImageData(0,0,605,550);for(let k=0;k<d.data.length;k++)if(k%4<3)d.data[k]=Math.max(0,d.data[k]-44)*255/211;y.putImageData(d,0,0);
-    y.globalCompositeOperation='destination-in';for(const g of [y.createLinearGradient(0,0,605,0),y.createLinearGradient(0,0,0,550)]){g.addColorStop(0,'transparent');g.addColorStop(.05,'#000');g.addColorStop(.95,'#000');g.addColorStop(1,'transparent');y.fillStyle=g;y.fillRect(0,0,605,550)}
-    x.globalCompositeOperation='screen';x.drawImage(m,640,55);x.globalCompositeOperation='source-over'}
+  else{x.globalCompositeOperation='screen';x.drawImage(await cutout(name),640,55);x.globalCompositeOperation='source-over'}
   text(x,'BITTER SECURITY',72,104,25,{w:400,fam:MONO,col:RED,ls:.06});
   text(x,title,68,380,Math.min(118,fit(x,title,560,500,-.045)),{ls:-.045});text(x,sub,72,450,42,{w:400,col:SUB,ls:-.01});
   return save(c,`social-${name}.jpg`)}
 async function run(){document.querySelectorAll('canvas').forEach(c=>c.remove());
-  await Promise.all(['500 40px Geist','400 40px Geist','400 40px "Geist Mono"'].map(f=>document.fonts.load(f)));
-  await Promise.all(['400','500'].map(w=>document.fonts.load(w+' 40px "Noto Sans KR"','프로토타입라이브러리정식배포소스만공개에이전트세션이전레드팀챌린지해결블랙박스취약점태그를힌트로제공공동창업자크리에이터보안연구원전략가')));
-  const r=[];for(const K of [0,1])for(const C of [0,1]){r.push(await decepticon(K,C),await portage(K,C));for(const n of ['autobot','quantum-agent','vigilo'])r.push(await relabel(n,K,C));for(const n in LEADERS)r.push(await leader(n,K,C))}
-  for(const C of [0,1])r.push(await decepticon(0,C,true));
+  await Promise.all(['500 40px Geist','400 40px Geist','400 40px "Geist Mono"','italic 400 40px "Instrument Serif"'].map(f=>document.fonts.load(f)));
+  const hangul=[...new Set(JSON.stringify([LABEL,COPY,LEADERS]).match(/[가-힣]/g))].join('');
+  await Promise.all(['400','500'].map(w=>document.fonts.load(w+' 40px "Noto Sans KR"',hangul)));
+  const r=[];for(const K of [0,1])for(const C of [0,1])r.push(...await poster(K,C));
+  for(const C of [0,1])r.push(await banner(C));
   for(const a of [['decepticon','Decepticon','Red team agents'],['autobot','AutoBot','Blue team defense'],['quantum-agent','Quantum Agent','Agent runtime in Rust'],['portage','portage','Agent session transfer'],['vigilo','Vigilo','Smart contract research']])r.push(await social(...a));
   return r}
 run().then(r=>{document.title='Done: '+r.length+' files';console.log(r.join('\n'))},e=>{document.title='Failed: '+e.message;console.error(e)});
