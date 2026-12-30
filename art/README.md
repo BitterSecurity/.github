@@ -12,6 +12,6 @@ Star counts and benchmark figures are not painted. Decepticon's `README stats` w
 
 ## README markup
 
-In every README the slices must touch: no spaces or line breaks between the tags, `align="top"` on every image, and equal widths within a row.
+In every README the slices must touch: no spaces or line breaks between the tags, `align="top"` on every image, and equal widths within a row. GitHub does not open a closed fold when a link points inside it, so use `<details open>` for any section a slice links to.
 
 The opening, research, AutoBot, Quantum Agent and Vigilo drawings, the founders' photos and the screenshots come from `source/`.
